@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Item no longer available">
+  <rect width="800" height="800" fill="#f2f2f2"/>
+  <path d="M350 260h100v100H350z" fill="none" stroke="#777" stroke-width="8"/>
+  <path d="M330 380h140" stroke="#777" stroke-width="8"/>
+  <text x="400" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" fill="#444">Item no longer available</text>
+</svg>

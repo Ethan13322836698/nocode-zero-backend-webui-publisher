@@ -695,17 +695,17 @@ def product_imgs(p):
 
 
 def thumb_html(p):
-    """返回缩略图 HTML。有图出 img，没图显示黑块占位。"""
+    """返回缩略图 HTML；缺图或加载失败时显示英文下架提示。"""
     imgs = product_imgs(p)
     im = (imgs[0] if imgs else "").strip()
     if is_external_img(im):
-        return '<img src="%s" alt="%s" loading="lazy">' % (
+        return '<img src="%s" alt="%s" loading="lazy" onerror="window.showUnavailableImage(this)">' % (
             esc(im), esc(p.get("name", "")))
     im = im.lstrip("./")
     if im and os.path.exists(os.path.join(IMAGES_DIR, os.path.basename(im))):
-        return '<img src="%s" alt="%s" loading="lazy">' % (
+        return '<img src="%s" alt="%s" loading="lazy" onerror="window.showUnavailableImage(this)">' % (
             esc(im), esc(p.get("name", "")))
-    return '<div class="ph">◼</div>'
+    return '<div class="ph unavailable-image">Item no longer available</div>'
 
 
 _FB_ITEM_RE = re.compile(r"marketplace/item/(\d+)")
@@ -2219,7 +2219,17 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css?v=2">
 <style>
   /*__COLOR_CSS__*/
+  .unavailable-image { display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:120px; padding:20px; box-sizing:border-box; font:600 16px/1.5 system-ui,sans-serif; text-align:center; }
 </style>
+<script>
+// 图片加载失败时用文字替换，避免显示破图。
+window.showUnavailableImage = function (img) {
+  const message = document.createElement('div');
+  message.className = 'ph unavailable-image';
+  message.textContent = 'Item no longer available';
+  img.replaceWith(message);
+};
+</script>
 </head>
 <body>
 <script>
@@ -2289,9 +2299,14 @@ const CURRENCY = "/*__CURRENCY__*/";
   function renderGallery() {
     const hasMany = gImgs.length > 1;
     if (!gImgs.length) {
-      mThumb.innerHTML = '<span>◼</span>';
+      mThumb.innerHTML = '<div class="ph unavailable-image">Item no longer available</div>';
     } else {
-      mThumb.innerHTML = '<img src="' + gImgs[gCur] + '" alt="" class="thumb-img">';
+      const img = document.createElement('img');
+      img.alt = '';
+      img.className = 'thumb-img';
+      img.onerror = function () { window.showUnavailableImage(img); };
+      mThumb.replaceChildren(img);
+      img.src = gImgs[gCur];
     }
     galPrev.classList.toggle('hidden', !hasMany);
     galNext.classList.toggle('hidden', !hasMany);

@@ -3,7 +3,7 @@
 """
 Facebook CDN 图片自愈检查器 (fb-image-check)
 
-单次运行, 由 systemd timer 每 10 分钟触发一次(见 systemd/fb-image-check.{service,timer})。
+单次运行, 由 systemd timer 每天触发一次(见 systemd/fb-image-check.{service,timer})。
 只处理 products.json 里的 https://scontent... (Facebook CDN) 图片链接: 这些链接带签名
 且会过期(oe= 十六进制过期时间戳), 过期后线上站点就会掉图, 但本地 images/ 里的图和其它
 外链图片不受影响、本脚本也不碰它们。
@@ -43,6 +43,7 @@ PHOTO_ID_RE = re.compile(r"/(\d+)_\d+_[a-z0-9_]*\.(?:jpg|jpeg|png|webp)", re.I)
 OE_PARAM_RE = re.compile(r"[?&]oe=([0-9a-fA-F]+)")
 
 MAX_WORKERS = 10
+UNAVAILABLE_IMAGE = "images/item-unavailable.svg"
 CIRCUIT_BREAKER_RATIO = 0.45  # 单轮无法判断的比例超过此阈值时暂停修复
 CHECK_TIMEOUT = 8
 OE_PREFILTER_BUFFER = 3600  # oe= 过期时间超过这个缓冲(秒)以外的链接, 跳过本轮存活检测
@@ -131,6 +132,14 @@ def save_products_to(products, path):
     target = path or server.DATA_FILE
     with open(target, "w", encoding="utf-8") as f:
         json.dump(products, f, ensure_ascii=False, indent=2)
+
+
+def mark_unavailable(p, items):
+    """按店主要求，已确认失效且抓取不到替代图时，将商品图集替换为下架图。"""
+    p["imgs"] = [UNAVAILABLE_IMAGE]
+    p["img"] = UNAVAILABLE_IMAGE
+    print("fb-image-check: 商品 %r 无可用替代图片，使用下架图（%d 张失效图）"
+          % (p.get("name") or "?", len(items)), flush=True)
 
 
 def acquire_lock():
@@ -222,17 +231,16 @@ def run(products_path=None, dry_run=False):
 
         if not buy:
             products_skipped_no_buy += 1
-            unresolved_total += len(items)
-            unresolved_lines.append(
-                'fb-image-check: UNRESOLVED product=%r buy="" reason="no buy URL, cannot rescrape"' % name)
+            mark_unavailable(p, items)
+            fixed_total += len(items)
+            products_touched += 1
             continue
 
         result = server.scrape_marketplace(buy)
         if not result.get("ok"):
-            unresolved_total += len(items)
-            unresolved_lines.append(
-                'fb-image-check: UNRESOLVED product=%r buy=%s reason="scrape_marketplace failed: %s"'
-                % (name, buy, result.get("error") or "unknown"))
+            mark_unavailable(p, items)
+            fixed_total += len(items)
+            products_touched += 1
             continue
 
         fresh_map = build_photo_id_map(result.get("imgs"))
@@ -275,6 +283,7 @@ def run(products_path=None, dry_run=False):
                       % ("预计更新" if dry_run else "更新", fb_count, len(fresh), len(items)), flush=True)
                 continue
 
+        product_unresolved = 0
         for ii, old_url in items:
             pid = extract_photo_id(old_url)
             new_url = fresh_map.get(pid) if pid else None
@@ -288,10 +297,7 @@ def run(products_path=None, dry_run=False):
                 if live is not True:
                     reason = "新链接已失效" if live is False else "新链接验证遇到网络错误，暂不替换"
             if reason:
-                unresolved_total += 1
-                unresolved_lines.append(
-                    'fb-image-check: UNRESOLVED product=%r buy=%s photo_id=%s reason=%r'
-                    % (name, buy, pid or "unknown", reason))
+                product_unresolved += 1
                 continue
             if ii < len(imgs) and imgs[ii] == old_url:
                 imgs[ii] = new_url
@@ -305,8 +311,17 @@ def run(products_path=None, dry_run=False):
             product_fixed += 1
             fixed_total += 1
 
-        if product_fixed:
+        if product_unresolved and not product_fixed:
+            mark_unavailable(p, items)
+            fixed_total += len(items)
+            products_touched += 1
+        elif product_fixed:
+            # 部分图片修复成功时只保留可用图，避免混入已失效链接。
+            failed_urls = {u for _, u in items}
+            imgs = [u for u in imgs if u not in failed_urls]
             p["imgs"] = imgs
+            p["img"] = imgs[0]
+            fixed_total += product_unresolved
             products_touched += 1
 
     pushed = False
