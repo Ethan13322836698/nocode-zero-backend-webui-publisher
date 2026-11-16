@@ -694,9 +694,16 @@ def product_imgs(p):
     return out
 
 
+def product_unavailable(p):
+    """修复脚本写入下架图后自动识别，不需要维护额外状态字段。"""
+    return "images/item-unavailable.svg" in product_imgs(p)
+
+
 def thumb_html(p):
     """返回缩略图 HTML；缺图或加载失败时显示英文下架提示。"""
     imgs = product_imgs(p)
+    if product_unavailable(p):
+        return '<div class="ph unavailable-image">Item no longer available</div>'
     im = (imgs[0] if imgs else "").strip()
     if is_external_img(im):
         return '<img src="%s" alt="%s" loading="lazy" onerror="window.showUnavailableImage(this)">' % (
@@ -1333,9 +1340,12 @@ def price_display(p, cur="$"):
 def render_index(products):
     _cur = load_site().get("currency") or "$"
     cards = []
-    for i, p in enumerate(products):
+    # 只调整展示顺序，保留原始索引，确保点击卡片仍打开对应商品。
+    for i, p in sorted(enumerate(products), key=lambda item: product_unavailable(item[1])):
         n = len(product_imgs(p))
         badge = '<span class="thumb-count">%d</span>' % n if n > 1 else ""
+        if product_unavailable(p):
+            badge = '<span class="unavailable-badge">Unavailable</span>'
         price_html = esc(price_display(p, _cur))
         cards.append(
             """            <button class="card" type="button" aria-label="View %s details" data-idx="%d">
@@ -2219,7 +2229,8 @@ INDEX_TEMPLATE = '''<!DOCTYPE html>
 <link rel="stylesheet" href="style.css?v=2">
 <style>
   /*__COLOR_CSS__*/
-  .unavailable-image { display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:120px; padding:20px; box-sizing:border-box; font:600 16px/1.5 system-ui,sans-serif; text-align:center; }
+  .card-thumb .ph.unavailable-image, .modal-thumb .ph.unavailable-image { display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:0; padding:24px; box-sizing:border-box; font:600 clamp(14px, 2vw, 20px)/1.5 system-ui,sans-serif; text-align:center; white-space:normal; overflow-wrap:anywhere; }
+  .unavailable-badge { position:absolute; left:8px; top:8px; padding:4px 8px; border-radius:4px; background:#555; color:#fff; font:600 12px/1.4 system-ui,sans-serif; }
 </style>
 <script>
 // 图片加载失败时用文字替换，避免显示破图。
@@ -2298,7 +2309,7 @@ const CURRENCY = "/*__CURRENCY__*/";
 
   function renderGallery() {
     const hasMany = gImgs.length > 1;
-    if (!gImgs.length) {
+    if (!gImgs.length || gImgs[gCur] === 'images/item-unavailable.svg') {
       mThumb.innerHTML = '<div class="ph unavailable-image">Item no longer available</div>';
     } else {
       const img = document.createElement('img');

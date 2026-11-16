@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="style.css?v=2">
 <style>
   :root{--ink:#000000;--paper:#ffffff;--gray:#666666;--light:#efefef;--line:#c8c8c8;}[data-theme=dark]{--ink:#ffffff;--paper:#101010;--gray:#9a9a9a;--light:#1c1c1c;--line:#3a3a3a;}
-  .unavailable-image { display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:120px; padding:20px; box-sizing:border-box; font:600 16px/1.5 system-ui,sans-serif; text-align:center; }
+  .card-thumb .ph.unavailable-image, .modal-thumb .ph.unavailable-image { display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:0; padding:24px; box-sizing:border-box; font:600 clamp(14px, 2vw, 20px)/1.5 system-ui,sans-serif; text-align:center; white-space:normal; overflow-wrap:anywhere; }
+  .unavailable-badge { position:absolute; left:8px; top:8px; padding:4px 8px; border-radius:4px; background:#555; color:#fff; font:600 12px/1.4 system-ui,sans-serif; }
 </style>
 <script>
 // 图片加载失败时用文字替换，避免显示破图。
@@ -381,11 +382,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Portable outdoor cordless small logging single-hand saw tree felling and pruning saw</div>
               <div class="card-price">$69</div>
             </button>
-            <button class="card" type="button" aria-label="View Portable outdoor cordless small logging single-hand saw tree felling and pruning saw details" data-idx="69">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Portable outdoor cordless small logging single-hand saw tree felling and pruning saw" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Portable outdoor cordless small logging single-hand saw tree felling and pruning saw</div>
-              <div class="card-price">$49</div>
-            </button>
             <button class="card" type="button" aria-label="View Car washing high pressure water gun household lithium battery wireless spray machine new fully autom details" data-idx="70">
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/790211795_1600253108170058_4081151200509150685_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx790x819&amp;ctp=p600x600&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=5Vj69mtoZQUQ7kNvwEfFmis&amp;_nc_oc=AdqiYbj_misvUOQrDNgsmtbzOaJipQ430N4M-AgTxmZlfcAq9kQztwxMTHw9ZNil2ks&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=CYM9N-dhp-bqbsUCgzQylQ&amp;_nc_ss=7220f&amp;oh=00_AQQo0GqFNjm5WFYVVqNVnJkblPPIGduFRfI47Yd6RglLDw&amp;oe=6AF9E8EF" alt="Car washing high pressure water gun household lithium battery wireless spray machine new fully autom" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Car washing high pressure water gun household lithium battery wireless spray machine new fully autom</div>
@@ -425,11 +421,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/793212342_4367046743534353_8820895839577136480_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1125x1165&amp;ctp=p600x600&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=HiR1R8q2Kp0Q7kNvwFIpS68&amp;_nc_oc=Adqk1tU8pL5jK-Qkwlp3E4DJ3L6NQPBNoMwfS1nFEwGn5wxIc4XeFzeJ_93-TI5hdrc&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=xZlv8PMAsJp4_Se-kHfn-w&amp;_nc_ss=7220f&amp;oh=00_AQTUDTNi33Re9gcoguw57xgQmKosnX50QVeCmv86eSzgbg&amp;oe=6AF9ECDD" alt="Camping Chair Outdoor Folding Chair" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Camping Chair Outdoor Folding Chair</div>
               <div class="card-price">$29</div>
-            </button>
-            <button class="card" type="button" aria-label="View Marker pen 60 colors details" data-idx="78">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Marker pen 60 colors" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Marker pen 60 colors</div>
-              <div class="card-price">$15</div>
             </button>
             <button class="card" type="button" aria-label="View Fishing net lights Gypsophila details" data-idx="79">
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/773472841_895378770301962_877949138513802897_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx800x800&amp;ctp=s600x600&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=kPb2EVVLk3kQ7kNvwFWuCop&amp;_nc_oc=AdoUflx-UxFGgFhyInAnyhK9oG4FgOxHB8mvJ5e_YtiBFTm-zA72YlrhxtCxofJFMEU&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=Q5o5U2xyNoTveWI4OwBH4g&amp;_nc_ss=7220f&amp;oh=00_AQRgQimlkCoQ4ZdL40cIt-3WNd7u93sHaBaTKcnIMCE-HQ&amp;oe=6AFA0776" alt="Fishing net lights Gypsophila" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
@@ -475,11 +466,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/773450396_1687220939018881_6572951356058738615_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx800x800&amp;ctp=s600x600&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=92KLIfOME64Q7kNvwG9UvZM&amp;_nc_oc=AdpB8DgVjB7Wv_ActUPnnIjtOMG2bO1_zCb4RkuALF_LZyBGX-Xb37epvNEWh0K43-0&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=QxMtj5AtICoeWZejsisgBw&amp;_nc_ss=7220f&amp;oh=00_AQSu2jZocXt2cDZsvfw3EeB63bfC_k6Iz7hYjwyhjGU8mw&amp;oe=6AF9E7DB" alt="Bathroom mats kitchen mats" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Bathroom mats kitchen mats</div>
               <div class="card-price">$9</div>
-            </button>
-            <button class="card" type="button" aria-label="View Electric paint spray gun household paint machine details" data-idx="88">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Electric paint spray gun household paint machine" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Electric paint spray gun household paint machine</div>
-              <div class="card-price">$49</div>
             </button>
             <button class="card" type="button" aria-label="View Solar energy alloy lamp details" data-idx="89">
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/778543580_1632072674973853_8835235822247753939_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx800x800&amp;ctp=s600x600&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=DbEnO9v9AzQQ7kNvwHauNl0&amp;_nc_oc=AdqR1qn7vnbberXc0OWSMQl_wuirm-XbArR80iGH_YdGSuyAfxqSypd_7JDfDJl-XiE&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=bXycXnqxyWn8y9TrUVy6Ew&amp;_nc_ss=7220f&amp;oh=00_AQSEm6_dNx4LQLOyLX25H12kjTZSdp8Hx1cTjY6tkExqgQ&amp;oe=6AF9DD81" alt="Solar energy alloy lamp" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
@@ -716,11 +702,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Multifunctional electric cleaning brush</div>
               <div class="card-price">$15</div>
             </button>
-            <button class="card" type="button" aria-label="View Car button light-absorbing stickers details" data-idx="136">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Car button light-absorbing stickers" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Car button light-absorbing stickers</div>
-              <div class="card-price">$1</div>
-            </button>
             <button class="card" type="button" aria-label="View 12v rechargeable lithium battery details" data-idx="137">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/775995893_932284869223534_2681580902639193239_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1125x1147&amp;ctp=p600x600&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=ugPU1Ebtn4YQ7kNvwGboh24&amp;_nc_oc=Adr_HXLbzngHnWIuoL69RYIpIlxOcQvcFB9JqNugiwkN_y0-YPeLpRCIX06f8h2RD-Q&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=5m5GLcieE5JIjLfcitp6ug&amp;_nc_ss=7220f&amp;oh=00_AQScTm03tkQGO6D2286XH7j9KA4jnHTnwNYTkc1sJ-qxYw&amp;oe=6AF9E45E" alt="12v rechargeable lithium battery" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">12v rechargeable lithium battery</div>
@@ -916,11 +897,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Stanley same style insulated ice cup 40oz, 30oz</div>
               <div class="card-price">$35</div>
             </button>
-            <button class="card" type="button" aria-label="View Fascia massage gun details" data-idx="176">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Fascia massage gun" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Fascia massage gun</div>
-              <div class="card-price">$18</div>
-            </button>
             <button class="card" type="button" aria-label="View Makita DeWalt Miwoche Same style 18V/20V batteries details" data-idx="177">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/791145077_3238564839672463_5830182111027811535_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1536x2048&amp;ctp=p600x600&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=aCV2TVVXwXcQ7kNvwEOgVYB&amp;_nc_oc=AdqpfEDCdi8vaoCIsYZdI0YS1vwuUu9vL1g-JE6zw2x2O7275DeOxk2H9a5ZCeauVHI&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=JmsfFo0txo4zrwWB3Ugatw&amp;_nc_ss=7220f&amp;oh=00_AQRzplzeEArUvifZtORfDXOE96ruUiB9VGr9ALQKVJ0a4w&amp;oe=6AFA0FB8" alt="Makita DeWalt Miwoche Same style 18V/20V batteries" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Makita DeWalt Miwoche Same style 18V/20V batteries</div>
@@ -966,11 +942,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Bathroom mats Kitchen mats</div>
               <div class="card-price">$9</div>
             </button>
-            <button class="card" type="button" aria-label="View STANLEY Big Straw Cup details" data-idx="186">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="STANLEY Big Straw Cup" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">STANLEY Big Straw Cup</div>
-              <div class="card-price">$35</div>
-            </button>
             <button class="card" type="button" aria-label="View Stanley same style insulated ice cup 40oz details" data-idx="187">
               <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div></div>
               <div class="card-name">Stanley same style insulated ice cup 40oz</div>
@@ -980,11 +951,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/783508013_933056452519411_2428923973419356668_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1170x1236&amp;ctp=p600x600&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=SqCzGt5Nu2oQ7kNvwHMR3YI&amp;_nc_oc=AdpfPMdrOT0cAujdbi8ZMX0n-eah4kntqLIoaz_Zq8vqWCyXWQSPdcidYgG0zaFAvsM&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=BigqgPZKg6SJtH7f6zsBJA&amp;_nc_ss=7220f&amp;oh=00_AQQ6qokYV4xEKlFxlr4SFpQfQPp70aV9z74RbGUm94ECLA&amp;oe=6AF9F63C" alt="New sewing machine" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">New sewing machine</div>
               <div class="card-price">$68</div>
-            </button>
-            <button class="card" type="button" aria-label="View powerful high power car cordless vacuum cleaner details" data-idx="189">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="powerful high power car cordless vacuum cleaner" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">powerful high power car cordless vacuum cleaner</div>
-              <div class="card-price">$19</div>
             </button>
             <button class="card" type="button" aria-label="View Suitable for Stanley straw cup 30oz 40oz cup lid leak-proof details" data-idx="190">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/775686443_1404214478253921_8930749529278317542_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1280x1289&amp;ctp=p600x600&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=E0L4rArgSOEQ7kNvwFScpN4&amp;_nc_oc=Adq1_uHIuKpiMlBBhonhQMDbEvVFo4WsqRLJdZKyoRMrunf3YBryB50eJx5qYtmg8vw&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=cQNPukBV1vl_U53UrhHWZA&amp;_nc_ss=7220f&amp;oh=00_AQR128SJVfhzmgT08BZ3xGqyIXfND_l87O0ZngtOYlN2QA&amp;oe=6AF9E4D0" alt="Suitable for Stanley straw cup 30oz 40oz cup lid leak-proof" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
@@ -1291,11 +1257,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Hair dryer, powerful blower for blowing dust and leaves, rechargeable high-power lithium battery sto</div>
               <div class="card-price">$49</div>
             </button>
-            <button class="card" type="button" aria-label="View Xiaomi Mijia Wireless Car Washer, Home Car Washer, High-Pressure Water Gun, Rechargeable High-Power details" data-idx="251">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Xiaomi Mijia Wireless Car Washer, Home Car Washer, High-Pressure Water Gun, Rechargeable High-Power" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Xiaomi Mijia Wireless Car Washer, Home Car Washer, High-Pressure Water Gun, Rechargeable High-Power</div>
-              <div class="card-price">$69</div>
-            </button>
             <button class="card" type="button" aria-label="View Stanley&#x27;s Insulated Water Bottle (40oz) - Car Use with Straw details" data-idx="252">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/775871778_28043245495370138_184940775757001838_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1280x1708&amp;ctp=p600x600&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=nayTVltYIgEQ7kNvwG31oxB&amp;_nc_oc=AdqPcUNoaSAO0zKITe85Fn0tUjk_4mQtuyYDSi9DLOPQaI4SZ6yPW0J-og5f4XE48hU&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=ivc3gJ8rBE-5etiZ-VO0zA&amp;_nc_ss=7220f&amp;oh=00_AQQJRV7GkhV6Jx4OV4ttYFJHZrkyiu9ce-rSpiWiZzf7hg&amp;oe=6AF9EA9A" alt="Stanley&#x27;s Insulated Water Bottle (40oz) - Car Use with Straw" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Stanley&#x27;s Insulated Water Bottle (40oz) - Car Use with Straw</div>
@@ -1305,11 +1266,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/741977810_865507666633470_6239528145368314487_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx790x790&amp;ctp=s600x600&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=84BQct_vcUYQ7kNvwFtval0&amp;_nc_oc=AdqkXpe4x53O5LZv7TzI0lQo1AT2RgsBRf-WGCXNKgTLZm9biirX-iomI9QvSPsLVt4&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=8xkMRrNxeFIPxCmwhtLQKg&amp;_nc_ss=7220f&amp;oh=00_AQRtoyDek0wsSz1ZPwBaenF3WApVKUg6-PBFtf3l15e79Q&amp;oe=6AFA1B30" alt="Ski goggles, outdoor cycling goggles, tactical off-road dustproof glasses, protective goggles" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Ski goggles, outdoor cycling goggles, tactical off-road dustproof glasses, protective goggles</div>
               <div class="card-price">$15</div>
-            </button>
-            <button class="card" type="button" aria-label="View Wireless car wash machine with high-pressure water gun, powerful lithium battery rechargeable booste details" data-idx="254">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Wireless car wash machine with high-pressure water gun, powerful lithium battery rechargeable booste" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Wireless car wash machine with high-pressure water gun, powerful lithium battery rechargeable booste</div>
-              <div class="card-price">$45</div>
             </button>
             <button class="card" type="button" aria-label="View High torque brushless electric wrench, lithium battery impact wrench, frame electric wrench details" data-idx="255">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/780393655_1755300772265362_6204363572601593686_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1536x2048&amp;ctp=p600x600&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=A0ZtgsjGIacQ7kNvwEa6IP_&amp;_nc_oc=AdrKdjlFqp_kAB9r8VcDDNQdVRe1UWTSP3pJKAyVOfaCuYe722Zbk8NEP6TpuwAnwbI&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=PIuTI8ycMDB8YUoYfir-vg&amp;_nc_ss=7220f&amp;oh=00_AQQNqcJeYk-D6ekByJHIgC8SQyovhoCVkmzAfIsmTskPYA&amp;oe=6AFA0F8D" alt="High torque brushless electric wrench, lithium battery impact wrench, frame electric wrench" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
@@ -1330,11 +1286,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/789673222_1606686354462863_6561959419274762972_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1080x1920&amp;ctp=p600x600&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=bKFx147ycRkQ7kNvwE_u-9I&amp;_nc_oc=Adqe9LSKkdbnXZGHfF4EJ69gj5uMaGs54BJyqVvoSpYP_i9UHKD9QLUFawDoMyIr0Ok&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=MJ6Cctoix6zm7addZitHkA&amp;_nc_ss=7220f&amp;oh=00_AQQR_z4wZl2d9Kl0j--Ney6JLTP-NQWL8oyETD51q7MdKg&amp;oe=6AFA1054" alt="Makita 18V 9.0 battery" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Makita 18V 9.0 battery</div>
               <div class="card-price">$129</div>
-            </button>
-            <button class="card" type="button" aria-label="View Weeding artifact convenient lithium battery lawn mower details" data-idx="259">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Weeding artifact convenient lithium battery lawn mower" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Weeding artifact convenient lithium battery lawn mower</div>
-              <div class="card-price">$69</div>
             </button>
             <button class="card" type="button" aria-label="View DeWalt 20V brushless lithium-ion electric screwdriver, DCF850 impact screwdriver details" data-idx="260">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.84726-6/793159024_4530180690575510_8462767594468794354_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1536x2048&amp;ctp=p600x600&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=1SCuvJqv0fgQ7kNvwHRweJf&amp;_nc_oc=AdoYphE94BP5qVG3Mz-mP70NNvNSKx1xA0KuI3hCxQA241jgN_gIVHKYjxijHjxY_NI&amp;_nc_zt=14&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=884AJIH0A0kdwnV52ovBIA&amp;_nc_ss=7220f&amp;oh=00_AQTclOVW_WPcAf6TcWKmnABff1km3mh1nfI-rjMqijQ2zQ&amp;oe=6AF9FD6D" alt="DeWalt 20V brushless lithium-ion electric screwdriver, DCF850 impact screwdriver" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
@@ -1576,11 +1527,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Makita&#x27;s DHP487 cordless screwdriver, 18V.</div>
               <div class="card-price">NZ$79</div>
             </button>
-            <button class="card" type="button" aria-label="View Lithium battery universal saw saber saw reciprocating saw details" data-idx="308">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Lithium battery universal saw saber saw reciprocating saw" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Lithium battery universal saw saber saw reciprocating saw</div>
-              <div class="card-price">NZ$69</div>
-            </button>
             <button class="card" type="button" aria-label="View Car sunshade, windshield sunshade, explosion-proof, heat insulation artifact details" data-idx="309">
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/783673547_1062443022841139_8840698759053178550_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1125x1150&amp;ctp=p600x600&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=YTX_3Ad8H28Q7kNvwH_m_Ph&amp;_nc_oc=AdrLgsBWLzmiLQUpHucwNfAiYh3zgB98dej8WrFl808ViXqkWQDkwJLJgHZPj5y0Np0&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=5_hZ_6_TAQfTPYjYMaLCgA&amp;_nc_ss=7220f&amp;oh=00_AQSTRU_ue784jrAYP6fD0CDpvGR-38hkvEXZwcjuEbUCnQ&amp;oe=6AFA0622" alt="Car sunshade, windshield sunshade, explosion-proof, heat insulation artifact" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
               <div class="card-name">Car sunshade, windshield sunshade, explosion-proof, heat insulation artifact</div>
@@ -1786,11 +1732,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Brand new DeWalt DCF850 brushless impact screwdriver, 20V</div>
               <div class="card-price">NZ$119</div>
             </button>
-            <button class="card" type="button" aria-label="View Brand new 5-tier shoe rack and storage rack details" data-idx="350">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Brand new 5-tier shoe rack and storage rack" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Brand new 5-tier shoe rack and storage rack</div>
-              <div class="card-price">NZ$45</div>
-            </button>
             <button class="card" type="button" aria-label="View Plant climbing trellis details" data-idx="351">
               <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div></div>
               <div class="card-name">Plant climbing trellis</div>
@@ -1800,21 +1741,6 @@ window.showUnavailableImage = function (img) {
               <div class="card-thumb"><img src="https://scontent.fakl3-1.fna.fbcdn.net/v/t39.84726-6/801939786_1851833582649153_4708283831286566799_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1536x2048&amp;ctp=p600x600&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=c5055e&amp;_nc_ohc=fo4QnMGuCd0Q7kNvwF0h9Wi&amp;_nc_oc=AdpoceKlqnbrOzV0TBRMRcVlYaerPXjb61l7CLPkFIW9Z3T_d42EdRNfy5wqx76rhXA&amp;_nc_zt=14&amp;_nc_ht=scontent.fakl3-1.fna&amp;_nc_gid=hnyu5Lh2e6KHCLTULSZzHA&amp;_nc_ss=7220f&amp;oh=00_AQShkxS3XaSP62W5V3TTnACLT9kxlXw0MmRe_q1HZPF-YA&amp;oe=6AF9FB34" alt="Compatible with Milwaukee original batteries M12, M14, and M18, this 12V/14V/18V fast charger is com" loading="lazy" onerror="window.showUnavailableImage(this)"><span class="thumb-count">5</span></div>
               <div class="card-name">Compatible with Milwaukee original batteries M12, M14, and M18, this 12V/14V/18V fast charger is com</div>
               <div class="card-price">$48</div>
-            </button>
-            <button class="card" type="button" aria-label="View milwaukee M18OFMTIWF12 Heavy-duty industrial impact wrench details" data-idx="353">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="milwaukee M18OFMTIWF12 Heavy-duty industrial impact wrench" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">milwaukee M18OFMTIWF12 Heavy-duty industrial impact wrench</div>
-              <div class="card-price">$186</div>
-            </button>
-            <button class="card" type="button" aria-label="View Stanley insulated mugs, 30oz and 40oz, large capacity, cold-keeping mugs for cars. details" data-idx="354">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Stanley insulated mugs, 30oz and 40oz, large capacity, cold-keeping mugs for cars." loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Stanley insulated mugs, 30oz and 40oz, large capacity, cold-keeping mugs for cars.</div>
-              <div class="card-price">$33</div>
-            </button>
-            <button class="card" type="button" aria-label="View Reciprocating metal cutting saw for cutting bone details" data-idx="355">
-              <div class="card-thumb"><img src="images/item-unavailable.svg" alt="Reciprocating metal cutting saw for cutting bone" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
-              <div class="card-name">Reciprocating metal cutting saw for cutting bone</div>
-              <div class="card-price">NZ$89</div>
             </button>
             <button class="card" type="button" aria-label="View High-power industrial-grade blower/blower/blade blower details" data-idx="356">
               <div class="card-thumb"><img src="https://scontent.fhlz3-1.fna.fbcdn.net/v/t39.30808-6/788000799_1743209546723116_5755055832812628352_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx800x800&amp;ctp=s600x600&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=6376bf&amp;_nc_ohc=18-TWNobOUMQ7kNvwF63KXB&amp;_nc_oc=AdpsAZPs4m2vElFIRWyCaFQx4r-eyqDjNB5UWZta1BZmXGviNLmB0quUL97GO1-sTdY&amp;_nc_zt=23&amp;_nc_ht=scontent.fhlz3-1.fna&amp;_nc_gid=NGhzdQxJSiGzlihbvLig0A&amp;_nc_ss=7220f&amp;oh=00_AQTudJB1rLaPzr0ZLF_M6VxFWPgQl0e2Uy4pyb_uxZb_OQ&amp;oe=6AF9F9C7" alt="High-power industrial-grade blower/blower/blade blower" loading="lazy" onerror="window.showUnavailableImage(this)"></div>
@@ -1911,6 +1837,81 @@ window.showUnavailableImage = function (img) {
               <div class="card-name">Pure copper brushless high-strength electric drill, lithium battery dual-speed cordless drill, elect</div>
               <div class="card-price">NZ$79</div>
             </button>
+            <button class="card" type="button" aria-label="View Portable outdoor cordless small logging single-hand saw tree felling and pruning saw details" data-idx="69">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Portable outdoor cordless small logging single-hand saw tree felling and pruning saw</div>
+              <div class="card-price">$49</div>
+            </button>
+            <button class="card" type="button" aria-label="View Marker pen 60 colors details" data-idx="78">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Marker pen 60 colors</div>
+              <div class="card-price">$15</div>
+            </button>
+            <button class="card" type="button" aria-label="View Electric paint spray gun household paint machine details" data-idx="88">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Electric paint spray gun household paint machine</div>
+              <div class="card-price">$49</div>
+            </button>
+            <button class="card" type="button" aria-label="View Car button light-absorbing stickers details" data-idx="136">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Car button light-absorbing stickers</div>
+              <div class="card-price">$1</div>
+            </button>
+            <button class="card" type="button" aria-label="View Fascia massage gun details" data-idx="176">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Fascia massage gun</div>
+              <div class="card-price">$18</div>
+            </button>
+            <button class="card" type="button" aria-label="View STANLEY Big Straw Cup details" data-idx="186">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">STANLEY Big Straw Cup</div>
+              <div class="card-price">$35</div>
+            </button>
+            <button class="card" type="button" aria-label="View powerful high power car cordless vacuum cleaner details" data-idx="189">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">powerful high power car cordless vacuum cleaner</div>
+              <div class="card-price">$19</div>
+            </button>
+            <button class="card" type="button" aria-label="View Xiaomi Mijia Wireless Car Washer, Home Car Washer, High-Pressure Water Gun, Rechargeable High-Power details" data-idx="251">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Xiaomi Mijia Wireless Car Washer, Home Car Washer, High-Pressure Water Gun, Rechargeable High-Power</div>
+              <div class="card-price">$69</div>
+            </button>
+            <button class="card" type="button" aria-label="View Wireless car wash machine with high-pressure water gun, powerful lithium battery rechargeable booste details" data-idx="254">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Wireless car wash machine with high-pressure water gun, powerful lithium battery rechargeable booste</div>
+              <div class="card-price">$45</div>
+            </button>
+            <button class="card" type="button" aria-label="View Weeding artifact convenient lithium battery lawn mower details" data-idx="259">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Weeding artifact convenient lithium battery lawn mower</div>
+              <div class="card-price">$69</div>
+            </button>
+            <button class="card" type="button" aria-label="View Lithium battery universal saw saber saw reciprocating saw details" data-idx="308">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Lithium battery universal saw saber saw reciprocating saw</div>
+              <div class="card-price">NZ$69</div>
+            </button>
+            <button class="card" type="button" aria-label="View Brand new 5-tier shoe rack and storage rack details" data-idx="350">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Brand new 5-tier shoe rack and storage rack</div>
+              <div class="card-price">NZ$45</div>
+            </button>
+            <button class="card" type="button" aria-label="View milwaukee M18OFMTIWF12 Heavy-duty industrial impact wrench details" data-idx="353">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">milwaukee M18OFMTIWF12 Heavy-duty industrial impact wrench</div>
+              <div class="card-price">$186</div>
+            </button>
+            <button class="card" type="button" aria-label="View Stanley insulated mugs, 30oz and 40oz, large capacity, cold-keeping mugs for cars. details" data-idx="354">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Stanley insulated mugs, 30oz and 40oz, large capacity, cold-keeping mugs for cars.</div>
+              <div class="card-price">$33</div>
+            </button>
+            <button class="card" type="button" aria-label="View Reciprocating metal cutting saw for cutting bone details" data-idx="355">
+              <div class="card-thumb"><div class="ph unavailable-image">Item no longer available</div><span class="unavailable-badge">Unavailable</span></div>
+              <div class="card-name">Reciprocating metal cutting saw for cutting bone</div>
+              <div class="card-price">NZ$89</div>
+            </button>
   </section>
 
 </main>
@@ -1960,7 +1961,7 @@ const CURRENCY = "NZ$";
 
   function renderGallery() {
     const hasMany = gImgs.length > 1;
-    if (!gImgs.length) {
+    if (!gImgs.length || gImgs[gCur] === 'images/item-unavailable.svg') {
       mThumb.innerHTML = '<div class="ph unavailable-image">Item no longer available</div>';
     } else {
       const img = document.createElement('img');
