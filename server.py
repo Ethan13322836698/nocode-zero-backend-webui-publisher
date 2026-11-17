@@ -696,7 +696,12 @@ def product_imgs(p):
 
 def product_unavailable(p):
     """修复脚本写入下架图后自动识别，不需要维护额外状态字段。"""
-    return "images/item-unavailable.svg" in product_imgs(p)
+    imgs = product_imgs(p)
+    if not imgs or "images/item-unavailable.svg" in imgs:
+        return True
+    cover = imgs[0].strip()
+    return not is_external_img(cover) and not os.path.exists(
+        os.path.join(IMAGES_DIR, os.path.basename(cover.lstrip("./"))))
 
 
 def thumb_html(p):
@@ -1348,7 +1353,7 @@ def render_index(products):
             badge = '<span class="unavailable-badge">Unavailable</span>'
         price_html = esc(price_display(p, _cur))
         cards.append(
-            """            <button class="card" type="button" aria-label="View %s details" data-idx="%d">
+            """            <button class="card" type="button" aria-label="View %s details" data-idx="%d"%s>
               <div class="card-thumb">%s%s</div>
               <div class="card-name">%s</div>
               <div class="card-price">%s</div>
@@ -1356,6 +1361,7 @@ def render_index(products):
             % (
                 esc(p.get("name", "")),
                 i,
+                ' data-unavailable="true"' if product_unavailable(p) else '',
                 thumb_html(p),
                 badge,
                 esc(p.get("name", "")),
@@ -2238,7 +2244,24 @@ window.showUnavailableImage = function (img) {
   const message = document.createElement('div');
   message.className = 'ph unavailable-image';
   message.textContent = 'Item no longer available';
+  const card = img.closest('.card');
   img.replaceWith(message);
+  if (card) {
+    card.dataset.unavailable = 'true';
+    const thumb = card.querySelector('.card-thumb');
+    const count = thumb.querySelector('.thumb-count');
+    if (count) count.remove();
+    if (!thumb.querySelector('.unavailable-badge')) {
+      const badge = document.createElement('span');
+      badge.className = 'unavailable-badge';
+      badge.textContent = 'Unavailable';
+      thumb.appendChild(badge);
+    }
+    // 页面解析完后再置底，避免解析期间后续卡片被插到其后。
+    const moveToEnd = function () { if (card.parentElement) card.parentElement.appendChild(card); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', moveToEnd, {once: true});
+    else moveToEnd();
+  }
 };
 </script>
 </head>
